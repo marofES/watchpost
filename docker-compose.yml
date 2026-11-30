@@ -1,0 +1,34 @@
+# Watchpost server with automatic HTTPS (Caddy + Let's Encrypt).
+#   1. cp .env.example .env   and edit DOMAIN + WATCHPOST_ADMIN_PASSWORD
+#   2. docker compose up -d
+# Point your domain's DNS A record at this machine first. Ports 80 and 443 must be reachable.
+services:
+  watchpost:
+    build: .
+    restart: unless-stopped
+    environment:
+      WATCHPOST_PUBLIC_URL: https://${DOMAIN:?set DOMAIN in .env}
+      WATCHPOST_ADMIN_PASSWORD: ${WATCHPOST_ADMIN_PASSWORD:-}
+      WATCHPOST_TRUST_PROXY: "1"
+      WATCHPOST_GEO_PROVIDER: ${WATCHPOST_GEO_PROVIDER:-ipwho}
+    volumes:
+      - watchpost-data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [watchpost]
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  watchpost-data:
+  caddy-data:
