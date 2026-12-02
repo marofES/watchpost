@@ -1,0 +1,1 @@
+{ "functions": { "index.py": { "includeFiles": "{src/**,landing.html,demo.html}" } } }

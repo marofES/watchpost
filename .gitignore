@@ -16,3 +16,5 @@ secret.key
 .DS_Store
 .idea/
 .vscode/
+.vercel
+.env.local

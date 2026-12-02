@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watchpost — zero-config intrusion alerts for small servers</title>
+<meta name="description" content="Watchpost watches your servers for the signs of a real breach and sends one plain-English alert to Telegram, Slack, Discord or email, with one-tap containment.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e66'/%3E%3Cpath d='M16 6l9 4v6c0 5-4 8.5-9 10-5-1.5-9-5-9-10v-6z' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1110;--card:#121b19;--line:#223330;--fg:#e8f1ef;--mute:#93a8a4;--acc:#2dd4bf;--acc2:#0b6e66}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--acc)}.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:700;display:flex;gap:10px;align-items:center;color:var(--fg);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc2);display:inline-block}
+.btn{display:inline-block;padding:11px 20px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--fg)}
+.btn.p{background:var(--acc);color:#04201c;border-color:var(--acc)}
+.hero{padding:70px 0 50px;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--acc)}.lead{color:var(--mute);font-size:19px;max-width:660px;margin:0 auto 30px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.alert{max-width:480px;margin:46px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.alert b{color:#fb7185}.alert small{color:var(--mute)}
+.alert .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.alert .row span{border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:14px}
+section{padding:46px 0}h2{font-size:30px;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mute)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600;font-size:14px}tr:last-child td{border:0}
+pre{background:#060b0a;border:1px solid var(--line);border-radius:10px;padding:16px;overflow:auto;color:#bfece5;font-size:14px}
+.note{color:var(--mute);font-size:14px;text-align:center;margin-top:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);text-align:center;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/"><i></i>Watchpost</a><div><a class="btn" href="https://github.com/marofES/watchpost">GitHub</a> <a class="btn p" href="/dashboard">Live demo</a></div></nav>
+
+<div class="hero">
+<h1>Know when your server is<br><span>really</span> being attacked.</h1>
+<p class="lead">Zero-config intrusion alerts for solo developers, small teams and self-hosters. One plain-English message, with buttons to block the attacker from your phone.</p>
+<div class="cta"><a class="btn p" href="#start">Get started</a><a class="btn" href="/dashboard">Open demo dashboard</a></div>
+<div class="alert"><b>● Critical</b> · web-01<br>nginx just started a shell and downloaded a script from an unknown host.<br><small>Source 203.0.113.42 · first time seen on this server</small>
+<div class="row"><span>Block IP</span><span>Kill process</span><span>Trust this</span></div></div>
+</div>
+
+<section><h2>Why Watchpost</h2><div class="grid">
+<div class="card"><h3>Install in a minute</h3><p>One <code>docker compose up</code> for the server, one command per protected host.</p></div>
+<div class="card"><h3>Quiet by design</h3><p>Failed logins and internet noise are counted, not alerted. Related events merge into one incident.</p></div>
+<div class="card"><h3>Contain from your phone</h3><p>Buttons in Telegram and Slack, signed links for email, Discord and webhooks.</p></div>
+<div class="card"><h3>Learns what's normal</h3><p>A 24-hour learning period builds a baseline, so there are no rules to write.</p></div>
+<div class="card"><h3>Light on resources</h3><p>The agent is stdlib plus psutil, capped at 25% of one CPU and 200 MB.</p></div>
+<div class="card"><h3>Private</h3><p>File contents and <code>.env</code> values are never read or uploaded. Command lines are redacted.</p></div>
+</div></section>
+
+<section><h2>What it detects</h2>
+<table><tr><th>Scenario</th><th>Signal</th></tr>
+<tr><td>Web app or database compromise</td><td>nginx, php-fpm, postgres and others start a shell, downloader or netcat</td></tr>
+<tr><td>Outbound exfiltration</td><td>Shell or tmp-dir binary connecting out; any cloud-metadata access</td></tr>
+<tr><td>File and credential tampering</td><td>Changes to passwd, shadow, sudoers, authorized_keys, cron, .env</td></tr>
+<tr><td>Successful brute force</td><td>Login success after 5+ failures from one IP in 10 minutes</td></tr>
+<tr><td>Anomalous admin access</td><td>Privileged login from a new country, network or unusual hour</td></tr>
+<tr><td>Tamper resistance</td><td>Agent heartbeat lost for 25 seconds</td></tr></table>
+</section>
+
+<section id="start"><h2>Get started</h2>
+<p>Run the server on a small VPS, then protect each host with the one-time command from the dashboard.</p>
+<pre>git clone https://github.com/marofES/watchpost &amp;&amp; cd watchpost
+cp .env.example .env     # set DOMAIN
+docker compose up -d     # automatic HTTPS via Caddy</pre>
+<p class="note">The <a href="/dashboard">demo dashboard</a> on this site is a preview only: it runs on temporary storage and resets often. Self-host for real monitoring.</p>
+</section>
+</div>
+<footer>Watchpost · MIT licensed · <a href="https://github.com/marofES/watchpost">Source on GitHub</a></footer>
+</body>
+</html>

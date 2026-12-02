@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Watchpost — live demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e66'/%3E%3Cpath d='M16 6l9 4v6c0 5-4 8.5-9 10-5-1.5-9-5-9-10v-6z' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    #demo-banner{position:sticky;top:0;z-index:50;background:#0b6e66;color:#fff;font:14px system-ui,sans-serif;padding:8px 14px;text-align:center}
+    #demo-banner a{color:#fff;font-weight:600}
+  </style>
+</head>
+<body>
+  <div id="demo-banner">Demo with sample data, read-only. Nothing here is real. <a href="/">About Watchpost</a> · <a href="https://github.com/marofES/watchpost">Self-host it</a></div>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/demo.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
